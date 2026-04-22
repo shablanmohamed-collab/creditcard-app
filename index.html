@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="theme-color" content="#0a0a0f"/>
+<meta name="theme-color" content="#7c6aff"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon.svg"/>
 <title>CardMate</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -13,21 +15,21 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#0a0a0f;
-  --s1:#111118;
-  --s2:#18181f;
-  --s3:#20202e;
-  --s4:#2a2a3a;
-  --ac:#00e5a0;
-  --ac-dim:rgba(0,229,160,.12);
-  --ac-glow:rgba(0,229,160,.22);
+  --bg:#0d0d14;
+  --s1:#13131e;
+  --s2:#1a1a28;
+  --s3:#222235;
+  --s4:#2e2e45;
+  --ac:#7c6aff;
+  --ac-dim:rgba(124,106,255,.13);
+  --ac-glow:rgba(124,106,255,.32);
   --red:#ff4d4d;
   --red-dim:rgba(255,77,77,.13);
   --ora:#ff9f0a;
   --ora-dim:rgba(255,159,10,.13);
   --tx:#eeeef5;
-  --tx2:#9090b8;
-  --tx3:#5a5a80;
+  --tx2:#8888b0;
+  --tx3:#52527a;
   --bdr:rgba(255,255,255,.07);
   --nav:68px;
   --sab:env(safe-area-inset-bottom,0px);
@@ -49,11 +51,14 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 
 /* ── TOP BAR ── */
 .tbar{background:var(--bg);padding:50px 18px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border-bottom:1px solid var(--bdr)}
-.tbar-title{font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:700}
-.tbar-title em{color:var(--ac);font-style:normal}
-.tbar-sub{font-size:.75rem;color:var(--tx3);margin-top:2px}
-.tbar-btn{width:38px;height:38px;border-radius:11px;background:var(--s2);border:1px solid var(--bdr);color:var(--ac);font-size:1.25rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+.tbar-left{display:flex;align-items:center;gap:10px}
+.tbar-logo{width:34px;height:34px;border-radius:10px;background:var(--ac);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;box-shadow:0 2px 12px var(--ac-glow)}
+.tbar-title{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;color:var(--tx)}
+.tbar-right{display:flex;align-items:center;gap:10px}
+.tbar-btn{width:34px;height:34px;border-radius:50%;background:var(--s2);border:1px solid var(--bdr);color:var(--tx);font-size:1.1rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
 .tbar-btn:active{background:var(--s3)}
+.tbar-avatar{width:34px;height:34px;border-radius:50%;background:var(--s3);border:2px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:.95rem;cursor:pointer;overflow:hidden}
+.tbar-sub{font-size:.75rem;color:var(--tx3);margin-top:2px}
 
 /* ── BOTTOM NAV ── */
 #bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:calc(var(--nav) + var(--sab));padding-bottom:var(--sab);background:var(--s1);border-top:1px solid var(--bdr);display:flex;z-index:90}
@@ -63,28 +68,36 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .ni-lbl{font-size:.62rem;font-weight:600;letter-spacing:.3px}
 
 /* ── SUMMARY BANNER ── */
-#summary{margin:14px 14px 8px;background:linear-gradient(135deg,#0c1f1a 0%,#0a1422 100%);border:1px solid rgba(0,229,160,.18);border-radius:var(--rl);padding:18px}
-.sum-main{margin-bottom:16px}
-.sum-lbl{font-size:.72rem;font-weight:500;letter-spacing:0;color:var(--tx3);margin-bottom:4px}
-.sum-big{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;line-height:1;color:var(--tx)}
-.sum-big .cur{font-size:1rem;color:var(--tx2);margin-right:3px}
-.sum-row{display:flex;gap:24px}
-.sum-stat{}
-.sum-stat-val{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700}
+#summary{margin:14px 14px 8px;background:var(--s1);border:1px solid var(--bdr);border-radius:var(--rl);padding:20px}
+.sum-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#00e5a0;margin-right:7px;vertical-align:middle;box-shadow:0 0 6px #00e5a0}
+.sum-main{margin-bottom:20px}
+.sum-lbl{font-size:.67rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--tx3);margin-bottom:6px;display:flex;align-items:center}
+.sum-big{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;line-height:1;color:var(--tx)}
+.sum-big .cur{font-size:1.1rem;color:var(--tx2);margin-right:4px;font-weight:600}
+.sum-divider{height:1px;background:var(--bdr);margin:0 0 16px}
+.sum-row{display:flex;gap:0}
+.sum-stat{flex:1}
+.sum-stat+.sum-stat{border-left:1px solid var(--bdr);padding-left:20px}
+.sum-stat-lbl{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--tx3);margin-bottom:5px}
+.sum-stat-val{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:5px}
 .c-green{color:var(--ac)}.c-red{color:var(--red)}.c-ora{color:var(--ora)}
 
 /* ── SECTION HDR ── */
-.sec-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px}
-.sec-ttl{font-size:.78rem;font-weight:600;letter-spacing:0;color:var(--tx2)}
-.sec-count{font-size:.7rem;font-weight:600;color:var(--tx3);background:var(--s2);padding:2px 8px;border-radius:99px;border:1px solid var(--bdr)}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+.sec-hdr-left{display:flex;align-items:center;gap:8px}
+.sec-ttl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--tx2)}
+.sec-count{font-size:.68rem;font-weight:700;color:var(--tx3);background:var(--s3);padding:2px 8px;border-radius:99px}
+.sec-manage{font-size:.78rem;font-weight:600;color:var(--ac);cursor:pointer;padding:2px 0}
+.sec-manage:active{opacity:.7}
 
 /* ── CARD CHIP ── */
 .chip{margin:0 14px 10px;background:var(--s1);border-radius:var(--rl);border:1px solid var(--bdr);overflow:hidden}
-.chip-strip{height:3px}
-.chip-body{padding:14px}
-.chip-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
-.chip-name{font-family:'Syne',sans-serif;font-size:.98rem;font-weight:700}
-.chip-bank{font-size:.73rem;color:var(--tx2);margin-top:2px}
+.chip-body{padding:16px}
+.chip-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.chip-top-left{display:flex;align-items:center;gap:12px}
+.chip-ico{width:38px;height:38px;border-radius:11px;background:var(--s3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.chip-name{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.3px}
+.chip-bank{font-size:.72rem;color:var(--tx2);margin-top:2px;font-weight:500}
 .due-badge{font-size:.68rem;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;flex-shrink:0}
 .db-g{background:var(--ac-dim);color:var(--ac)}
 .db-o{background:var(--ora-dim);color:var(--ora)}
@@ -95,12 +108,12 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .amt-blk{display:flex;flex-direction:column;gap:2px}
 .amt-blk.r{align-items:flex-end}
 .amt-blk.c{align-items:center}
-.amt-lbl{font-size:.68rem;font-weight:500;letter-spacing:0;color:var(--tx3)}
+.amt-lbl{font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--tx3)}
 .amt-val{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700}
 .amt-cur{font-size:.65rem;color:var(--tx2);margin-right:1px}
 .amt-avail{color:var(--ac)}
-.ubar-wrap{margin-top:2px}
-.ubar-top{display:flex;justify-content:space-between;font-size:.63rem;color:var(--tx3);margin-bottom:5px}
+.ubar-wrap{margin-top:6px}
+.ubar-top{display:flex;justify-content:space-between;font-size:.63rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--tx3);margin-bottom:6px}
 .ubar-bg{height:4px;border-radius:99px;background:var(--s3);overflow:hidden}
 .ubar-fill{height:100%;border-radius:99px;transition:width .5s ease}
 
@@ -111,9 +124,9 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .empty-txt{font-size:.82rem;color:var(--tx3);line-height:1.5;max-width:240px}
 
 /* ── ADD CARD MODAL ── */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(6px)}
-.overlay.on{opacity:1;pointer-events:all}
-.sheet{background:var(--s1);border-radius:var(--rxl) var(--rxl) 0 0;padding:10px 18px calc(28px + var(--sab));width:100%;max-width:480px;max-height:92dvh;overflow-y:auto;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.overlay.on{opacity:1;pointer-events:auto}
+.sheet{background:var(--s1);border-radius:var(--rxl) var(--rxl) 0 0;padding:10px 18px calc(28px + var(--sab));width:100%;max-width:480px;max-height:90vh;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1)}
 .overlay.on .sheet{transform:translateY(0)}
 .sheet-handle{width:38px;height:4px;background:var(--s4);border-radius:99px;margin:0 auto 18px}
 .sheet-title{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:18px}
@@ -188,12 +201,34 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .set-row:last-child{border:none}
 .set-row-lbl{font-size:.88rem;font-weight:500}
 .set-row-val{font-size:.8rem;color:var(--tx2)}
+.set-row-block{flex-direction:column;align-items:flex-start;gap:10px}
+.set-install-steps{display:flex;flex-direction:column;gap:6px;width:100%}
+.set-step{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--tx2)}
+.set-step-n{width:20px;height:20px;border-radius:50%;background:var(--ac-dim);color:var(--ac);font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
 /* ── TOAST ── */
 #toast{position:fixed;bottom:calc(var(--nav) + var(--sab) + 14px);left:50%;transform:translateX(-50%) translateY(14px);background:var(--s3);color:var(--tx);padding:9px 18px;border-radius:99px;font-size:.82rem;font-weight:500;z-index:999;white-space:nowrap;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;border:1px solid var(--bdr);max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.ok{border-color:var(--ac-glow)}
 #toast.err{color:var(--red);border-color:rgba(255,77,77,.25)}
+
+/* ── FAB ── */
+.fab{position:sticky;bottom:calc(var(--nav) + var(--sab) + 16px);left:calc(100% - 62px);width:50px;height:50px;border-radius:50%;background:var(--ac);border:none;color:#000;font-size:1.45rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 18px var(--ac-glow);transition:transform .15s,box-shadow .15s;z-index:80;flex-shrink:0;margin-bottom:4px}
+.fab:active{transform:scale(.93);box-shadow:0 2px 8px var(--ac-glow)}
+
+/* ── INSIGHT PANEL ── */
+.insight{margin:0 14px 14px;background:var(--s1);border:1px solid var(--bdr);border-radius:var(--rl);padding:16px;display:none}
+.insight.on{display:block}
+.insight-hdr{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.insight-ico{width:28px;height:28px;border-radius:8px;background:var(--ac-dim);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.insight-ttl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--tx2)}
+.insight-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--bdr)}
+.insight-row:last-child{border:none;padding-bottom:0}
+.insight-dot{width:6px;height:6px;border-radius:50%;background:var(--ac);flex-shrink:0;margin-top:5px}
+.insight-dot.warn{background:var(--ora)}
+.insight-dot.alert{background:var(--red)}
+.insight-text{font-size:.8rem;color:var(--tx2);line-height:1.45}
+.insight-text strong{color:var(--tx);font-weight:600}
 </style>
 </head>
 <body>
@@ -202,17 +237,26 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <!-- ══ HOME ══ -->
   <div id="pg-home" class="pg on">
     <div class="tbar">
-      <div>
-        <div class="tbar-title">Card<em>Mate</em></div>
+      <div class="tbar-left">
+        <div class="tbar-logo">⚡</div>
+        <div class="tbar-title">CardMate</div>
       </div>
-      <button class="tbar-btn" id="addBtn">＋</button>
+      <div class="tbar-right">
+        <button class="tbar-btn" id="addBtn">＋</button>
+        <div class="tbar-avatar">👤</div>
+      </div>
     </div>
     <div id="summary"></div>
     <div class="sec-hdr">
-      <div class="sec-ttl">Your Cards</div>
-      <div class="sec-count" id="home-cnt">0</div>
+      <div class="sec-hdr-left">
+        <div class="sec-ttl">Your Assets</div>
+        <div class="sec-count" id="home-cnt">0</div>
+      </div>
+      <div class="sec-manage" onclick="goTo('cards')">Manage</div>
     </div>
     <div id="home-list"></div>
+    <div id="insight"></div>
+    <button class="fab" id="fabBtn">＋</button>
   </div>
 
   <!-- ══ LOG ══ -->
@@ -261,11 +305,33 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       </div>
     </div>
     <div class="set-sec">
-      <div class="set-sec-lbl">Share &amp; Use</div>
+      <div class="set-sec-lbl">Install as app</div>
       <div class="set-card">
         <div class="set-row"><div class="set-row-lbl">Works offline</div><div class="set-row-val">✅ Always</div></div>
-        <div class="set-row"><div class="set-row-lbl">Share</div><div class="set-row-val">Send the HTML file</div></div>
-        <div class="set-row"><div class="set-row-lbl">Install</div><div class="set-row-val">Add to Home Screen</div></div>
+        <div class="set-row set-row-block">
+          <div class="set-row-lbl">Android (Chrome)</div>
+          <div class="set-install-steps">
+            <div class="set-step"><span class="set-step-n">1</span>Tap the ⋮ menu in Chrome</div>
+            <div class="set-step"><span class="set-step-n">2</span>Tap "Add to Home screen"</div>
+            <div class="set-step"><span class="set-step-n">3</span>Tap "Install" — done!</div>
+          </div>
+        </div>
+        <div class="set-row set-row-block">
+          <div class="set-row-lbl">iPhone (Safari)</div>
+          <div class="set-install-steps">
+            <div class="set-step"><span class="set-step-n">1</span>Open in Safari</div>
+            <div class="set-step"><span class="set-step-n">2</span>Tap the Share button ⬆</div>
+            <div class="set-step"><span class="set-step-n">3</span>Tap "Add to Home Screen"</div>
+          </div>
+        </div>
+        <div class="set-row set-row-block">
+          <div class="set-row-lbl">Share with someone</div>
+          <div class="set-install-steps">
+            <div class="set-step"><span class="set-step-n">1</span>Zip this folder</div>
+            <div class="set-step"><span class="set-step-n">2</span>Send the zip via WhatsApp</div>
+            <div class="set-step"><span class="set-step-n">3</span>They unzip → open index.html</div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="set-sec" style="margin-top:4px">
@@ -299,17 +365,17 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     <div class="frow">
       <div class="fg">
         <label class="fl">Credit Limit</label>
-        <input type="number" class="fi" id="f-limit" placeholder="10000"/>
+        <input type="number" class="fi" id="f-limit" placeholder="10000" inputmode="numeric"/>
       </div>
       <div class="fg">
         <label class="fl">Current Balance</label>
-        <input type="number" class="fi" id="f-bal" placeholder="0"/>
+        <input type="number" class="fi" id="f-bal" placeholder="0" inputmode="numeric"/>
       </div>
     </div>
     <div class="frow">
       <div class="fg">
         <label class="fl">Due Day (1–31)</label>
-        <input type="number" class="fi" id="f-due" placeholder="15" min="1" max="31"/>
+        <input type="number" class="fi" id="f-due" placeholder="15" min="1" max="31" inputmode="numeric"/>
       </div>
       <div class="fg">
         <label class="fl">Currency</label>
@@ -346,18 +412,26 @@ function load() {
   try { cards = JSON.parse(localStorage.getItem('cardmate_cards') || '[]'); } catch(e) { cards = []; }
   try { txns  = JSON.parse(localStorage.getItem('cardmate_txns')  || '[]'); } catch(e) { txns = []; }
 }
-const saveC = () => localStorage.setItem('cardmate_cards', JSON.stringify(cards));
-const saveT = () => localStorage.setItem('cardmate_txns',  JSON.stringify(txns));
+function saveC() {
+  try { localStorage.setItem('cardmate_cards', JSON.stringify(cards)); }
+  catch(e) { toast('Storage full — clear space and try again', 'err'); }
+}
+function saveT() {
+  try { localStorage.setItem('cardmate_txns', JSON.stringify(txns)); }
+  catch(e) { toast('Storage full — clear space and try again', 'err'); }
+}
 const uid   = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 
 // ─── UTILS ──────────────────────────────────────────────────────────────────
 function daysUntilDue(day) {
-  const n = new Date(), today = n.getDate(), y = n.getFullYear(), m = n.getMonth();
-  // Due this month if dueDay is today or later; otherwise next month
-  const due = day >= today
-    ? new Date(y, m, day)
-    : new Date(y, m + 1, day);
-  return Math.round((due - new Date(y, m, today)) / 86400000);
+  const n = new Date();
+  const today = n.getDate(), y = n.getFullYear(), m = n.getMonth();
+  // Midnight-anchored so DST shifts don't skew the subtraction
+  const todayMs = new Date(y, m, today).getTime();
+  const dueMs   = day >= today
+    ? new Date(y, m, day).getTime()
+    : new Date(y, m + 1, day).getTime(); // JS auto-rolls Dec→Jan, Feb 31→Mar, etc.
+  return Math.round((dueMs - todayMs) / 86400000);
 }
 
 function dueBadge(days) {
@@ -429,9 +503,13 @@ function renderHome() {
   const list = document.getElementById('home-list');
   document.getElementById('home-cnt').textContent = cards.length;
 
+  const insight = document.getElementById('insight');
+
   if (!cards.length) {
-    sum.innerHTML = `<div style="padding:18px"><div class="sum-lbl">Total Outstanding</div><div class="sum-big" style="font-size:1.6rem;color:var(--tx3)">No cards yet</div></div>`;
+    sum.innerHTML = `<div style="padding:18px"><div class="sum-lbl"><span class="sum-dot"></span>Total Outstanding</div><div class="sum-big" style="font-size:1.6rem;color:var(--tx3)">No cards yet</div></div>`;
     list.innerHTML = `<div class="empty"><div class="empty-ico">💳</div><div class="empty-ttl">No cards yet</div><div class="empty-txt">Hit + to add your first card.</div></div>`;
+    insight.classList.remove('on');
+    insight.innerHTML = '';
     return;
   }
 
@@ -439,39 +517,45 @@ function renderHome() {
   const sorted = [...cards].sort((a, b) => daysUntilDue(a.dueDay) - daysUntilDue(b.dueDay));
 
   const totBal   = cards.reduce((s,c) => s + c.balance, 0);
+  const totLim   = cards.reduce((s,c) => s + c.limit, 0);
   const totAvail = cards.reduce((s,c) => s + Math.max(0, c.limit - c.balance), 0);
   const nearCard = sorted[0];
   const minDue   = daysUntilDue(nearCard.dueDay);
   const cur      = cards[0].currency;
-  const dueClass = minDue === 0 ? 'c-red' : minDue <= 3 ? 'c-red' : minDue <= 7 ? 'c-ora' : 'c-green';
+  const dueClass = minDue <= 3 ? 'c-red' : minDue <= 7 ? 'c-ora' : 'c-green';
   const dueLabel = minDue === 0 ? 'Due Today!' : `${minDue}d — ${esc(nearCard.name)}`;
+  const overallPct = totLim > 0 ? Math.round(totBal / totLim * 100) : 0;
 
   sum.innerHTML = `
     <div class="sum-main">
-      <div class="sum-lbl">Total Outstanding</div>
+      <div class="sum-lbl"><span class="sum-dot"></span>Total Outstanding</div>
       <div class="sum-big"><span class="cur">${cur}</span>${fmtF(totBal)}</div>
     </div>
+    <div class="sum-divider"></div>
     <div class="sum-row">
       <div class="sum-stat">
-        <div class="sum-lbl">Available</div>
-        <div class="sum-stat-val c-green">${cur} ${fmt(totAvail)}</div>
+        <div class="sum-stat-lbl">Available</div>
+        <div class="sum-stat-val c-green"><span style="font-size:.7rem;margin-right:2px">${cur}</span>${fmt(totAvail)}</div>
       </div>
       <div class="sum-stat">
-        <div class="sum-lbl">Nearest due</div>
+        <div class="sum-stat-lbl">Nearest Due</div>
         <div class="sum-stat-val ${dueClass}">${dueLabel}</div>
       </div>
     </div>`;
 
-  list.innerHTML = sorted.map((c,i) => {
+  list.innerHTML = sorted.map((c) => {
     const pct   = c.limit > 0 ? Math.min(100, Math.round(c.balance / c.limit * 100)) : 0;
     const avail = Math.max(0, c.limit - c.balance);
     const days  = daysUntilDue(c.dueDay);
     const col   = COLORS[cards.indexOf(c) % COLORS.length];
+    const initials = c.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
     return `<div class="chip">
-      <div class="chip-strip" style="background:${col}"></div>
       <div class="chip-body">
         <div class="chip-top">
-          <div><div class="chip-name">${esc(c.name)}</div><div class="chip-bank">${esc(c.bank)}</div></div>
+          <div class="chip-top-left">
+            <div class="chip-ico" style="color:${col};border-color:${col}22">${initials}</div>
+            <div><div class="chip-name">${esc(c.name)}</div><div class="chip-bank">${esc(c.bank)}</div></div>
+          </div>
           ${dueBadge(days)}
         </div>
         <div class="chip-amts">
@@ -486,11 +570,52 @@ function renderHome() {
       </div>
     </div>`;
   }).join('');
+
+  // ── Intelligence Insight panel ──
+  const rows = [];
+  const highUtil = [...cards].sort((a,b)=>{
+    const pa = a.limit>0?a.balance/a.limit:0, pb = b.limit>0?b.balance/b.limit:0;
+    return pb-pa;
+  })[0];
+  const highPct = highUtil.limit > 0 ? Math.round(highUtil.balance/highUtil.limit*100) : 0;
+  if (highPct >= 80) {
+    rows.push({ dot:'alert', text:`<strong>${esc(highUtil.name)}</strong> is at <strong>${highPct}% utilization</strong> — consider a payment to protect your credit score.` });
+  } else if (highPct >= 60) {
+    rows.push({ dot:'warn', text:`<strong>${esc(highUtil.name)}</strong> is at <strong>${highPct}% utilization</strong>. Keeping it below 60% is ideal.` });
+  } else {
+    rows.push({ dot:'', text:`Overall utilization is <strong>${overallPct}%</strong> — looking healthy.` });
+  }
+  if (minDue === 0) {
+    rows.push({ dot:'alert', text:`<strong>${esc(nearCard.name)}</strong> payment is <strong>due today</strong>! Balance: ${nearCard.currency} ${fmtF(nearCard.balance)}.` });
+  } else if (minDue <= 3) {
+    rows.push({ dot:'warn', text:`<strong>${esc(nearCard.name)}</strong> due in <strong>${minDue} day${minDue!==1?'s':''}</strong>. Balance: ${nearCard.currency} ${fmtF(nearCard.balance)}.` });
+  } else {
+    rows.push({ dot:'', text:`Next due: <strong>${esc(nearCard.name)}</strong> in ${minDue} days (${ordinal(nearCard.dueDay)} of month).` });
+  }
+  const totalSpend30 = txns
+    .filter(t => t.type==='spent' && Date.now()-t.ts < 30*86400000)
+    .reduce((s,t)=>s+t.amount, 0);
+  if (totalSpend30 > 0) {
+    rows.push({ dot:'', text:`You've spent <strong>${cur} ${fmt(totalSpend30)}</strong> across all cards in the last 30 days.` });
+  }
+
+  insight.classList.add('on');
+  insight.innerHTML = `
+    <div class="insight-hdr">
+      <div class="insight-ico">💡</div>
+      <div class="insight-ttl">Intelligence Insight</div>
+    </div>
+    ${rows.map(r=>`<div class="insight-row"><div class="insight-dot ${r.dot}"></div><div class="insight-text">${r.text}</div></div>`).join('')}
+  `;
 }
 
 // ─── RENDER LOG ─────────────────────────────────────────────────────────────
 function renderLog() {
   const feed = document.getElementById('txfeed');
+  if (!cards.length) {
+    feed.innerHTML = `<div class="empty" style="padding-top:50px"><div class="empty-ico">💳</div><div class="empty-ttl">No cards yet</div><div class="empty-txt">Add a card first, then log your spending.</div></div>`;
+    return;
+  }
   if (!txns.length) {
     feed.innerHTML = `<div class="empty" style="padding-top:50px"><div class="empty-ico">💬</div><div class="empty-ttl">Nothing logged yet</div><div class="empty-txt">Type below to log a spend or payment.</div></div>`;
     return;
@@ -568,6 +693,7 @@ const renders = { home: renderHome, log: renderLog, cards: renderCards, settings
 let curPage = 'home';
 
 function goTo(p) {
+  if (!renders[p]) return;
   document.querySelectorAll('.pg').forEach(el => el.classList.remove('on'));
   document.querySelectorAll('.ni').forEach(el => el.classList.remove('on'));
   document.getElementById('pg-' + p).classList.add('on');
@@ -631,6 +757,7 @@ const PAYMENT_KW  = /\b(paid?|pay|payment|credited|credit)\b/i;
 const ALL_KW      = /\b(spent?|spend|bought|buy|paid?|pay|payment|credited|credit)\b/gi;
 
 function parseMsg(raw) {
+  if (!raw || !raw.trim()) return { err: 'Type a message first' };
   const msg = raw.trim();
 
   // 1. Detect type — keyword can appear anywhere in message
@@ -782,6 +909,11 @@ async function checkDueAlerts() {
     const body  = `Balance: ${c.currency} ${fmtF(c.balance)} of ${fmtF(c.limit)} limit`;
     new Notification(title, { body, tag: `cardmate-${c.id}` });
   });
+}
+
+// ─── SERVICE WORKER ─────────────────────────────────────────────────────────
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./service-worker.js').catch(() => {});
 }
 
 // ─── BOOT ───────────────────────────────────────────────────────────────────
