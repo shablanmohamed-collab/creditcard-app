@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="theme-color" content="#7c6aff"/>
+<meta name="theme-color" content="#0c0c18"/>
 <link rel="manifest" href="manifest.json"/>
 <link rel="apple-touch-icon" href="icon.svg"/>
 <title>CardMate</title>
@@ -14,342 +14,356 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:#2a2a45;border-radius:99px}
+
 :root{
-  --bg:#0d0d14;
-  --s1:#13131e;
-  --s2:#1a1a28;
-  --s3:#222235;
-  --s4:#2e2e45;
-  --ac:#7c6aff;
-  --ac-dim:rgba(124,106,255,.13);
-  --ac-glow:rgba(124,106,255,.32);
-  --red:#ff4d4d;
-  --red-dim:rgba(255,77,77,.13);
+  --bg:#0c0c18;
+  --s1:#111120;
+  --s2:#181828;
+  --s3:#1f1f35;
+  --s4:#282840;
+  --purple:#6c6eff;
+  --purple-dim:rgba(108,110,255,.15);
+  --purple-glow:rgba(108,110,255,.28);
+  --green:#00e5a0;
+  --green-dim:rgba(0,229,160,.12);
+  --blue:#4a9ef7;
+  --blue-dim:rgba(74,158,247,.12);
+  --red:#ff4757;
+  --red-dim:rgba(255,71,87,.13);
   --ora:#ff9f0a;
   --ora-dim:rgba(255,159,10,.13);
-  --tx:#eeeef5;
-  --tx2:#8888b0;
-  --tx3:#52527a;
+  --tx:#eeeef8;
+  --tx2:#8888aa;
+  --tx3:#55557a;
   --bdr:rgba(255,255,255,.07);
   --nav:68px;
   --sab:env(safe-area-inset-bottom,0px);
-  --r:14px;
-  --rl:22px;
-  --rxl:28px;
+  --r:12px;
+  --rl:18px;
+  --rxl:26px;
 }
+
 html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;font-size:15px;-webkit-text-size-adjust:100%;overscroll-behavior:none}
-input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
-::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--s4);border-radius:99px}
 
-/* ── APP SHELL ── */
+/* ── SHELL ── */
 #app{height:100dvh;display:flex;flex-direction:column;max-width:480px;margin:0 auto;position:relative;overflow:hidden}
-
-/* ── PAGES ── */
-.pg{flex:1;overflow-y:auto;overscroll-behavior-y:contain;display:none;flex-direction:column;padding-bottom:calc(var(--nav) + var(--sab) + 12px)}
+.pg{flex:1;overflow-y:auto;overscroll-behavior-y:contain;display:none;flex-direction:column;padding-bottom:calc(var(--nav) + var(--sab) + 16px)}
 .pg.on{display:flex}
 #pg-log{padding-bottom:0;overflow:hidden}
 
-/* ── TOP BAR ── */
-.tbar{background:var(--bg);padding:50px 18px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border-bottom:1px solid var(--bdr)}
-.tbar-left{display:flex;align-items:center;gap:10px}
-.tbar-logo{width:34px;height:34px;border-radius:10px;background:var(--ac);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;box-shadow:0 2px 12px var(--ac-glow)}
-.tbar-title{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;color:var(--tx)}
-.tbar-right{display:flex;align-items:center;gap:10px}
-.tbar-btn{width:34px;height:34px;border-radius:50%;background:var(--s2);border:1px solid var(--bdr);color:var(--tx);font-size:1.1rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
-.tbar-btn:active{background:var(--s3)}
-.tbar-avatar{width:34px;height:34px;border-radius:50%;background:var(--s3);border:2px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:.95rem;cursor:pointer;overflow:hidden}
-.tbar-sub{font-size:.75rem;color:var(--tx3);margin-top:2px}
+/* ── HEADER ── */
+.hdr{padding:48px 18px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--bg)}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.app-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7c6aff,#4a4aff);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.app-name{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;color:var(--tx)}
+.hdr-right{display:flex;align-items:center;gap:10px}
+.hdr-plus{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--bdr);background:transparent;color:var(--tx2);font-size:1.1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s}
+.hdr-plus:active{border-color:var(--purple)}
+.hdr-avatar{width:32px;height:32px;border-radius:50%;background:var(--s3);border:1.5px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:.9rem;overflow:hidden}
 
 /* ── BOTTOM NAV ── */
 #bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:calc(var(--nav) + var(--sab));padding-bottom:var(--sab);background:var(--s1);border-top:1px solid var(--bdr);display:flex;z-index:90}
-.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--tx3);transition:color .15s;padding-top:3px}
-.ni.on{color:var(--ac)}
-.ni-ico{font-size:1.35rem;line-height:1}
-.ni-lbl{font-size:.62rem;font-weight:600;letter-spacing:.3px}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--tx3);transition:color .15s;padding-top:2px}
+.ni.on{color:var(--purple)}
+.ni svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ni-lbl{font-size:.6rem;font-weight:600;letter-spacing:.2px}
 
-/* ── SUMMARY BANNER ── */
-#summary{margin:14px 14px 8px;background:var(--s1);border:1px solid var(--bdr);border-radius:var(--rl);padding:20px}
-.sum-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#00e5a0;margin-right:7px;vertical-align:middle;box-shadow:0 0 6px #00e5a0}
-.sum-main{margin-bottom:20px}
-.sum-lbl{font-size:.67rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--tx3);margin-bottom:6px;display:flex;align-items:center}
-.sum-big{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;line-height:1;color:var(--tx)}
-.sum-big .cur{font-size:1.1rem;color:var(--tx2);margin-right:4px;font-weight:600}
-.sum-divider{height:1px;background:var(--bdr);margin:0 0 16px}
-.sum-row{display:flex;gap:0}
+/* ── SUMMARY CARD ── */
+.sum-card{margin:8px 16px 14px;background:var(--s1);border:1px solid var(--bdr);border-radius:var(--rl);padding:20px}
+.sum-dot-row{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.sum-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+.sum-dot-lbl{font-size:.65rem;font-weight:600;letter-spacing:1.2px;color:var(--tx3);text-transform:uppercase}
+.sum-amount{font-family:'Syne',sans-serif;font-weight:800;line-height:1;margin-bottom:18px;display:flex;align-items:baseline;gap:6px}
+.sum-cur{font-size:1.1rem;color:var(--tx2);font-weight:600}
+.sum-num{font-size:2.8rem;color:var(--tx);letter-spacing:-1.5px}
+.sum-divider{height:1px;background:var(--bdr);margin-bottom:16px}
+.sum-stats{display:flex;gap:0}
 .sum-stat{flex:1}
 .sum-stat+.sum-stat{border-left:1px solid var(--bdr);padding-left:20px}
-.sum-stat-lbl{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--tx3);margin-bottom:5px}
-.sum-stat-val{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:5px}
-.c-green{color:var(--ac)}.c-red{color:var(--red)}.c-ora{color:var(--ora)}
+.sum-stat-lbl{font-size:.62rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--tx3);margin-bottom:5px}
+.sum-stat-val{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:5px}
+.sum-stat-val.due-red{color:var(--red)}
+.sum-stat-val.due-ora{color:var(--ora)}
 
 /* ── SECTION HDR ── */
-.sec-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 10px}
 .sec-hdr-left{display:flex;align-items:center;gap:8px}
-.sec-ttl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--tx2)}
-.sec-count{font-size:.68rem;font-weight:700;color:var(--tx3);background:var(--s3);padding:2px 8px;border-radius:99px}
-.sec-manage{font-size:.78rem;font-weight:600;color:var(--ac);cursor:pointer;padding:2px 0}
+.sec-ttl{font-size:.68rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--tx3)}
+.sec-badge{font-size:.65rem;font-weight:700;background:var(--s3);color:var(--tx2);padding:1px 7px;border-radius:99px;border:1px solid var(--bdr)}
+.sec-manage{font-size:.78rem;font-weight:600;color:var(--purple);cursor:pointer}
 .sec-manage:active{opacity:.7}
 
-/* ── CARD CHIP ── */
-.chip{margin:0 14px 10px;background:var(--s1);border-radius:var(--rl);border:1px solid var(--bdr);overflow:hidden}
-.chip-body{padding:16px}
-.chip-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.chip-top-left{display:flex;align-items:center;gap:12px}
-.chip-ico{width:38px;height:38px;border-radius:11px;background:var(--s3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
-.chip-name{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.3px}
-.chip-bank{font-size:.72rem;color:var(--tx2);margin-top:2px;font-weight:500}
-.due-badge{font-size:.68rem;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;flex-shrink:0}
-.db-g{background:var(--ac-dim);color:var(--ac)}
-.db-o{background:var(--ora-dim);color:var(--ora)}
-.db-r{background:var(--red-dim);color:var(--red)}
-@keyframes flash{0%,100%{opacity:1}50%{opacity:.35}}
-.db-flash{animation:flash 1s ease-in-out infinite}
-.chip-amts{display:flex;justify-content:space-between;margin-bottom:10px}
-.amt-blk{display:flex;flex-direction:column;gap:2px}
-.amt-blk.r{align-items:flex-end}
-.amt-blk.c{align-items:center}
-.amt-lbl{font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--tx3)}
-.amt-val{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700}
-.amt-cur{font-size:.65rem;color:var(--tx2);margin-right:1px}
-.amt-avail{color:var(--ac)}
-.ubar-wrap{margin-top:6px}
-.ubar-top{display:flex;justify-content:space-between;font-size:.63rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--tx3);margin-bottom:6px}
-.ubar-bg{height:4px;border-radius:99px;background:var(--s3);overflow:hidden}
-.ubar-fill{height:100%;border-radius:99px;transition:width .5s ease}
+/* ── ASSET CARD ── */
+.ac{margin:0 16px 10px;background:var(--s1);border-radius:var(--rl);border:1px solid var(--bdr);padding:16px}
+.ac-row1{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ac-left{display:flex;align-items:center;gap:12px}
+.ac-icon{width:38px;height:38px;border-radius:10px;background:var(--s3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ac-icon svg{width:18px;height:18px;stroke:var(--tx2);fill:none;stroke-width:1.8;stroke-linecap:round}
+.ac-name{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;color:var(--tx)}
+.ac-bank{font-size:.72rem;color:var(--tx2);margin-top:2px}
+.ac-due{font-size:.75rem;font-weight:600;color:var(--tx2);white-space:nowrap}
+.ac-due.urgent{color:var(--red)}
+.ac-due.warn{color:var(--ora)}
+.ac-due.today{color:var(--red);animation:flash 1s ease-in-out infinite}
+@keyframes flash{0%,100%{opacity:1}50%{opacity:.3}}
+.ac-amounts{display:flex;justify-content:space-between;margin-bottom:14px}
+.ac-amt{display:flex;flex-direction:column;gap:3px}
+.ac-amt.r{align-items:flex-end}
+.al{font-size:.6rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--tx3)}
+.av{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:var(--tx)}
+.av.blue{color:var(--blue)}
+.av.dim{color:var(--tx2)}
+.ac-util{display:flex;align-items:center;gap:8px}
+.ac-util-lbl{font-size:.6rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--tx3);white-space:nowrap}
+.ac-util-track{flex:1;height:5px;background:var(--s3);border-radius:99px;overflow:hidden}
+.ac-util-fill{height:100%;border-radius:99px;transition:width .5s ease}
+.ac-util-pct{font-size:.72rem;font-weight:700;min-width:32px;text-align:right;white-space:nowrap}
+
+/* ── INTELLIGENCE INSIGHT ── */
+.insight{margin:4px 16px 14px;background:var(--s1);border:1px solid rgba(108,110,255,.2);border-radius:var(--rl);padding:16px;display:flex;align-items:flex-start;gap:12px}
+.insight-ico{width:34px;height:34px;border-radius:50%;background:var(--purple-dim);border:1px solid rgba(108,110,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--purple);font-size:.8rem}
+.insight-ttl{font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--tx);margin-bottom:5px}
+.insight-txt{font-size:.78rem;color:var(--tx2);line-height:1.55}
+.insight-txt strong{color:var(--tx);font-weight:600}
 
 /* ── EMPTY STATE ── */
 .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:40px 20px;text-align:center}
-.empty-ico{font-size:2.8rem;opacity:.35}
-.empty-ttl{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--tx2)}
-.empty-txt{font-size:.82rem;color:var(--tx3);line-height:1.5;max-width:240px}
+.empty-ico{font-size:2.6rem;opacity:.3}
+.empty-ttl{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--tx2)}
+.empty-txt{font-size:.8rem;color:var(--tx3);line-height:1.5;max-width:220px}
+
+/* ── FAB ── */
+.fab{position:fixed;bottom:calc(var(--nav) + var(--sab) + 18px);right:max(18px, calc(50vw - 222px));width:52px;height:52px;border-radius:50%;background:var(--purple);border:none;color:#fff;font-size:1.5rem;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:80;box-shadow:0 4px 20px var(--purple-glow);transition:opacity .15s,transform .1s;line-height:1}
+.fab:active{opacity:.85;transform:scale(.95)}
 
 /* ── ADD CARD MODAL ── */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .overlay.on{opacity:1;pointer-events:auto}
 .sheet{background:var(--s1);border-radius:var(--rxl) var(--rxl) 0 0;padding:10px 18px calc(28px + var(--sab));width:100%;max-width:480px;max-height:90vh;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1)}
 .overlay.on .sheet{transform:translateY(0)}
-.sheet-handle{width:38px;height:4px;background:var(--s4);border-radius:99px;margin:0 auto 18px}
-.sheet-title{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:18px}
-.fg{margin-bottom:14px}
-.fl{font-size:.78rem;font-weight:600;color:var(--tx2);letter-spacing:0;display:block;margin-bottom:7px}
-.fi,.fs{width:100%;background:var(--s2);border:1.5px solid var(--bdr);border-radius:11px;padding:13px 14px;font-size:.92rem;font-family:'DM Sans',sans-serif;color:var(--tx);outline:none;transition:border-color .15s;-webkit-appearance:none}
-.fi:focus,.fs:focus{border-color:var(--ac)}
+.sheet-handle{width:36px;height:4px;background:var(--s4);border-radius:99px;margin:0 auto 18px}
+.sheet-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:18px}
+.fg{margin-bottom:13px}
+.fl{font-size:.75rem;font-weight:600;color:var(--tx2);letter-spacing:0;display:block;margin-bottom:6px}
+.fi,.fs{width:100%;background:var(--s2);border:1.5px solid var(--bdr);border-radius:10px;padding:12px 14px;font-size:.9rem;font-family:'DM Sans',sans-serif;color:var(--tx);outline:none;transition:border-color .15s;-webkit-appearance:none}
+.fi:focus,.fs:focus{border-color:var(--purple)}
 .fi::placeholder{color:var(--tx3)}
 .fs option{background:#1a1a2e}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn-save{width:100%;background:var(--ac);color:#000;font-family:'DM Sans',sans-serif;font-size:.98rem;font-weight:700;border:none;border-radius:13px;padding:15px;cursor:pointer;margin-top:6px;transition:opacity .15s,transform .1s}
+.btn-save{width:100%;background:var(--purple);color:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;border:none;border-radius:12px;padding:15px;cursor:pointer;margin-top:6px;transition:opacity .15s,transform .1s}
 .btn-save:active{opacity:.85;transform:scale(.98)}
-.btn-danger{width:100%;background:var(--red-dim);color:var(--red);font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;border:1px solid rgba(255,77,77,.18);border-radius:13px;padding:13px;cursor:pointer;transition:background .15s}
-.btn-danger:active{background:rgba(255,77,77,.22)}
+.btn-danger{width:100%;background:var(--red-dim);color:var(--red);font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;border:1px solid rgba(255,71,87,.18);border-radius:12px;padding:12px;cursor:pointer;transition:background .15s}
+.btn-danger:active{background:rgba(255,71,87,.22)}
 
 /* ── LOG PAGE ── */
-.log-tbar{background:var(--bg);padding:50px 18px 12px;border-bottom:1px solid var(--bdr);flex-shrink:0}
+.log-hdr{background:var(--bg);padding:48px 18px 12px;border-bottom:1px solid var(--bdr);flex-shrink:0}
+.log-hdr-title{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:700}
+.log-hdr-sub{font-size:.72rem;color:var(--tx3);margin-top:3px}
 #txfeed{flex:1;overflow-y:auto;overscroll-behavior-y:contain;padding:10px 14px;display:flex;flex-direction:column;gap:8px}
-.date-lbl{align-self:center;font-size:.65rem;font-weight:600;color:var(--tx3);background:var(--s2);padding:3px 11px;border-radius:99px;margin:3px 0}
+.date-lbl{align-self:center;font-size:.63rem;font-weight:600;color:var(--tx3);background:var(--s2);padding:3px 11px;border-radius:99px;margin:3px 0}
 .txb{display:flex;gap:8px;align-items:flex-end}
 .txb.out{flex-direction:row-reverse}
 .tx-ico{width:34px;height:34px;border-radius:10px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
 .tx-box{background:var(--s2);border-radius:14px 14px 14px 3px;padding:9px 13px;max-width:76%}
-.txb.out .tx-box{background:var(--ac-dim);border-radius:14px 14px 3px 14px}
+.txb.out .tx-box{background:var(--purple-dim);border-radius:14px 14px 3px 14px}
 .tx-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
-.tx-amt{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700}
+.tx-amt{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700}
 .tx-amt.spent{color:var(--red)}
-.tx-amt.paid{color:var(--ac)}
-.tx-card{font-size:.67rem;font-weight:600;background:var(--s3);padding:2px 7px;border-radius:99px;color:var(--tx2)}
-.txb.out .tx-card{background:rgba(0,229,160,.13)}
+.tx-amt.paid{color:var(--green)}
+.tx-card{font-size:.65rem;font-weight:600;background:var(--s3);padding:2px 7px;border-radius:99px;color:var(--tx2)}
+.txb.out .tx-card{background:var(--purple-dim)}
 .tx-desc{font-size:.78rem;color:var(--tx2)}
 .tx-time{font-size:.62rem;color:var(--tx3);margin-top:4px;text-align:right}
 .log-bar{flex-shrink:0;background:var(--s1);border-top:1px solid var(--bdr);padding:9px 14px calc(var(--nav) + var(--sab) + 9px);display:flex;gap:9px;align-items:flex-end}
 .log-wrap{flex:1;background:var(--s2);border:1.5px solid var(--bdr);border-radius:20px;padding:9px 14px;display:flex;align-items:flex-end;gap:8px;transition:border-color .15s}
-.log-wrap:focus-within{border-color:var(--ac)}
+.log-wrap:focus-within{border-color:var(--purple)}
 .log-inp{flex:1;background:none;border:none;outline:none;color:var(--tx);font-family:'DM Sans',sans-serif;font-size:.88rem;resize:none;max-height:78px;line-height:1.4}
 .log-inp::placeholder{color:var(--tx3)}
 .log-hint-btn{font-size:.68rem;color:var(--tx3);cursor:pointer;padding:2px;flex-shrink:0;font-weight:600;transition:color .15s}
-.log-hint-btn:hover{color:var(--ac)}
-.log-send{width:42px;height:42px;border-radius:50%;background:var(--ac);border:none;color:#000;font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:opacity .15s}
+.log-hint-btn:hover{color:var(--purple)}
+.log-send{width:40px;height:40px;border-radius:50%;background:var(--purple);border:none;color:#fff;font-size:.95rem;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:opacity .15s}
 .log-send:active{opacity:.8}
-.hint-pop{position:fixed;bottom:calc(var(--nav) + var(--sab) + 80px);left:14px;right:14px;background:var(--s2);border:1px solid var(--bdr);border-radius:var(--r);padding:13px 15px;z-index:150;display:none;max-width:452px;margin:0 auto}
+.hint-pop{position:fixed;bottom:calc(var(--nav) + var(--sab) + 80px);left:14px;right:14px;background:var(--s2);border:1px solid var(--bdr);border-radius:var(--r);padding:12px 14px;z-index:150;display:none;max-width:452px;margin:0 auto}
 .hint-pop.on{display:block}
-.hint-ttl{font-size:.75rem;font-weight:700;color:var(--ac);margin-bottom:8px}
-.hint-row{font-size:.75rem;color:var(--tx2);font-family:monospace;padding:3px 0;border-bottom:1px solid var(--bdr)}
+.hint-ttl{font-size:.72rem;font-weight:700;color:var(--purple);margin-bottom:7px}
+.hint-row{font-size:.73rem;color:var(--tx2);font-family:monospace;padding:4px 0;border-bottom:1px solid var(--bdr)}
 .hint-row:last-child{border:none}
 
 /* ── CARDS PAGE ── */
-.cdet{margin:0 14px 10px;background:var(--s1);border-radius:var(--rl);border:1px solid var(--bdr);overflow:hidden}
-.cdet-strip{height:4px}
+.cards-hdr{background:var(--bg);padding:48px 18px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border-bottom:1px solid var(--bdr)}
+.cdet-strip{height:3px}
+.cdet{margin:0 16px 10px;background:var(--s1);border-radius:var(--rl);border:1px solid var(--bdr);overflow:hidden}
 .cdet-body{padding:15px}
 .cdet-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
-.cdet-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700}
-.cdet-bank{font-size:.73rem;color:var(--tx2);margin-top:2px}
-.del-btn{width:32px;height:32px;border-radius:9px;background:var(--red-dim);border:none;color:var(--red);font-size:.9rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.del-btn:active{background:rgba(255,77,77,.25)}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:13px}
-.stat-box{background:var(--s2);border-radius:10px;padding:9px 10px}
-.stat-box-lbl{font-size:.65rem;font-weight:500;color:var(--tx3);letter-spacing:0;margin-bottom:3px}
-.stat-box-val{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700}
+.cdet-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700}
+.cdet-bank{font-size:.7rem;color:var(--tx2);margin-top:2px}
+.del-btn{width:30px;height:30px;border-radius:8px;background:var(--red-dim);border:none;color:var(--red);font-size:.85rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.del-btn:active{background:rgba(255,71,87,.25)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.stat-box{background:var(--s2);border-radius:9px;padding:9px 10px}
+.stat-box-lbl{font-size:.6rem;font-weight:600;color:var(--tx3);letter-spacing:.5px;margin-bottom:3px}
+.stat-box-val{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700}
 
 /* ── SETTINGS ── */
-.set-banner{text-align:center;padding:28px 20px 16px}
-.set-ico{font-size:2.6rem;margin-bottom:6px}
-.set-name{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--ac)}
-.set-ver{font-size:.73rem;color:var(--tx3);margin-top:3px}
-.set-desc{font-size:.78rem;color:var(--tx2);margin-top:8px;line-height:1.55;max-width:270px;margin-left:auto;margin-right:auto}
-.set-sec{margin:6px 14px 12px}
-.set-sec-lbl{font-size:.75rem;font-weight:600;letter-spacing:0;color:var(--tx2);margin-bottom:8px;padding-left:2px}
+.set-banner{text-align:center;padding:26px 20px 14px}
+.set-ico{font-size:2.4rem;margin-bottom:6px}
+.set-name{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--purple)}
+.set-ver{font-size:.7rem;color:var(--tx3);margin-top:3px}
+.set-desc{font-size:.76rem;color:var(--tx2);margin-top:7px;line-height:1.55;max-width:260px;margin-left:auto;margin-right:auto}
+.set-sec{margin:6px 16px 12px}
+.set-sec-lbl{font-size:.7rem;font-weight:600;color:var(--tx2);margin-bottom:7px;padding-left:2px}
 .set-card{background:var(--s1);border-radius:var(--rl);border:1px solid var(--bdr);overflow:hidden}
-.set-row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--bdr)}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--bdr)}
 .set-row:last-child{border:none}
-.set-row-lbl{font-size:.88rem;font-weight:500}
-.set-row-val{font-size:.8rem;color:var(--tx2)}
-.set-row-block{flex-direction:column;align-items:flex-start;gap:10px}
-.set-install-steps{display:flex;flex-direction:column;gap:6px;width:100%}
-.set-step{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--tx2)}
-.set-step-n{width:20px;height:20px;border-radius:50%;background:var(--ac-dim);color:var(--ac);font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.set-row-lbl{font-size:.85rem;font-weight:500}
+.set-row-val{font-size:.78rem;color:var(--tx2)}
+.set-row-block{flex-direction:column;align-items:flex-start;gap:9px}
+.set-install-steps{display:flex;flex-direction:column;gap:5px;width:100%}
+.set-step{display:flex;align-items:center;gap:9px;font-size:.78rem;color:var(--tx2)}
+.set-step-n{width:19px;height:19px;border-radius:50%;background:var(--purple-dim);color:var(--purple);font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
 /* ── TOAST ── */
-#toast{position:fixed;bottom:calc(var(--nav) + var(--sab) + 14px);left:50%;transform:translateX(-50%) translateY(14px);background:var(--s3);color:var(--tx);padding:9px 18px;border-radius:99px;font-size:.82rem;font-weight:500;z-index:999;white-space:nowrap;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;border:1px solid var(--bdr);max-width:88vw;text-align:center}
+#toast{position:fixed;bottom:calc(var(--nav) + var(--sab) + 14px);left:50%;transform:translateX(-50%) translateY(14px);background:var(--s3);color:var(--tx);padding:9px 18px;border-radius:99px;font-size:.8rem;font-weight:500;z-index:999;white-space:nowrap;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;border:1px solid var(--bdr);max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-#toast.ok{border-color:var(--ac-glow)}
-#toast.err{color:var(--red);border-color:rgba(255,77,77,.25)}
-
-/* ── FAB ── */
-.fab{position:sticky;bottom:calc(var(--nav) + var(--sab) + 16px);left:calc(100% - 62px);width:50px;height:50px;border-radius:50%;background:var(--ac);border:none;color:#000;font-size:1.45rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 18px var(--ac-glow);transition:transform .15s,box-shadow .15s;z-index:80;flex-shrink:0;margin-bottom:4px}
-.fab:active{transform:scale(.93);box-shadow:0 2px 8px var(--ac-glow)}
-
-/* ── INSIGHT PANEL ── */
-.insight{margin:0 14px 14px;background:var(--s1);border:1px solid var(--bdr);border-radius:var(--rl);padding:16px;display:none}
-.insight.on{display:block}
-.insight-hdr{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.insight-ico{width:28px;height:28px;border-radius:8px;background:var(--ac-dim);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
-.insight-ttl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--tx2)}
-.insight-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--bdr)}
-.insight-row:last-child{border:none;padding-bottom:0}
-.insight-dot{width:6px;height:6px;border-radius:50%;background:var(--ac);flex-shrink:0;margin-top:5px}
-.insight-dot.warn{background:var(--ora)}
-.insight-dot.alert{background:var(--red)}
-.insight-text{font-size:.8rem;color:var(--tx2);line-height:1.45}
-.insight-text strong{color:var(--tx);font-weight:600}
+#toast.ok{border-color:rgba(108,110,255,.35)}
+#toast.err{color:var(--red);border-color:rgba(255,71,87,.3)}
 </style>
 </head>
 <body>
 <div id="app">
 
-  <!-- ══ HOME ══ -->
-  <div id="pg-home" class="pg on">
-    <div class="tbar">
-      <div class="tbar-left">
-        <div class="tbar-logo">⚡</div>
-        <div class="tbar-title">CardMate</div>
-      </div>
-      <div class="tbar-right">
-        <button class="tbar-btn" id="addBtn">＋</button>
-        <div class="tbar-avatar">👤</div>
-      </div>
+<!-- ══ HOME ══ -->
+<div id="pg-home" class="pg on">
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="app-icon">⚡</div>
+      <span class="app-name">CardMate</span>
     </div>
-    <div id="summary"></div>
-    <div class="sec-hdr">
-      <div class="sec-hdr-left">
-        <div class="sec-ttl">Your Assets</div>
-        <div class="sec-count" id="home-cnt">0</div>
-      </div>
-      <div class="sec-manage" onclick="goTo('cards')">Manage</div>
-    </div>
-    <div id="home-list"></div>
-    <div id="insight"></div>
-    <button class="fab" id="fabBtn">＋</button>
-  </div>
-
-  <!-- ══ LOG ══ -->
-  <div id="pg-log" class="pg">
-    <div class="log-tbar">
-      <div class="tbar-title">Log Spend</div>
-      <div class="tbar-sub">spent 250 food ADCB · paid 500 ENBD</div>
-    </div>
-    <div id="txfeed"></div>
-    <div class="log-bar">
-      <div class="log-wrap">
-        <textarea id="logInp" class="log-inp" rows="1" placeholder='spent 150 petrol ENBD…'></textarea>
-        <span class="log-hint-btn" id="hintBtn">?</span>
-      </div>
-      <button class="log-send" id="sendBtn">&#10148;</button>
+    <div class="hdr-right">
+      <button class="hdr-plus" id="addBtn">+</button>
+      <div class="hdr-avatar">👤</div>
     </div>
   </div>
-
-  <!-- ══ CARDS ══ -->
-  <div id="pg-cards" class="pg">
-    <div class="tbar">
-      <div class="tbar-title">Cards</div>
-      <button class="tbar-btn" id="addBtn2">＋</button>
+  <div id="sum-card"></div>
+  <div class="sec-hdr">
+    <div class="sec-hdr-left">
+      <span class="sec-ttl">Your Assets</span>
+      <span class="sec-badge" id="home-cnt">0</span>
     </div>
-    <div style="height:10px"></div>
-    <div id="cards-list"></div>
+    <span class="sec-manage" onclick="goTo('cards')">Manage</span>
   </div>
+  <div id="home-list"></div>
+  <div id="insight-wrap"></div>
+</div>
 
-  <!-- ══ SETTINGS ══ -->
-  <div id="pg-settings" class="pg">
-    <div class="tbar">
-      <div class="tbar-title">Settings</div>
+<!-- ══ LOG ══ -->
+<div id="pg-log" class="pg">
+  <div class="log-hdr">
+    <div class="log-hdr-title">Log Spend</div>
+    <div class="log-hdr-sub">spent 250 food ADCB · paid 500 ENBD</div>
+  </div>
+  <div id="txfeed"></div>
+  <div class="log-bar">
+    <div class="log-wrap">
+      <textarea id="logInp" class="log-inp" rows="1" placeholder="spent 150 petrol ENBD…"></textarea>
+      <span class="log-hint-btn" id="hintBtn">?</span>
     </div>
-    <div class="set-banner">
-      <div class="set-ico">💳</div>
-      <div class="set-name">CardMate</div>
-      <div class="set-ver">v1.0 · Offline-first</div>
-      <div class="set-desc">Private. Offline. Yours. Nothing leaves your device.</div>
+    <button class="log-send" id="sendBtn">&#10148;</button>
+  </div>
+</div>
+
+<!-- ══ CARDS ══ -->
+<div id="pg-cards" class="pg">
+  <div class="cards-hdr">
+    <div style="font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:700">Cards</div>
+    <button class="hdr-plus" id="addBtn2">+</button>
+  </div>
+  <div style="height:10px"></div>
+  <div id="cards-list"></div>
+</div>
+
+<!-- ══ SETTINGS ══ -->
+<div id="pg-settings" class="pg">
+  <div class="hdr" style="padding-bottom:10px">
+    <div style="font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:700">Settings</div>
+  </div>
+  <div class="set-banner">
+    <div class="set-ico">⚡</div>
+    <div class="set-name">CardMate</div>
+    <div class="set-ver">v1.0 · Offline-first PWA</div>
+    <div class="set-desc">Private. Offline. Yours. Nothing leaves your device.</div>
+  </div>
+  <div class="set-sec">
+    <div class="set-sec-lbl">Data</div>
+    <div class="set-card">
+      <div class="set-row"><div class="set-row-lbl">Cards saved</div><div class="set-row-val" id="sc-cards">0</div></div>
+      <div class="set-row"><div class="set-row-lbl">Transactions</div><div class="set-row-val" id="sc-txns">0</div></div>
+      <div class="set-row"><div class="set-row-lbl">Storage used</div><div class="set-row-val" id="sc-storage">0 KB</div></div>
     </div>
-    <div class="set-sec">
-      <div class="set-sec-lbl">Data</div>
-      <div class="set-card">
-        <div class="set-row"><div class="set-row-lbl">Cards saved</div><div class="set-row-val" id="sc-cards">0</div></div>
-        <div class="set-row"><div class="set-row-lbl">Transactions</div><div class="set-row-val" id="sc-txns">0</div></div>
-        <div class="set-row"><div class="set-row-lbl">Storage used</div><div class="set-row-val" id="sc-storage">0 KB</div></div>
-      </div>
-    </div>
-    <div class="set-sec">
-      <div class="set-sec-lbl">Install as app</div>
-      <div class="set-card">
-        <div class="set-row"><div class="set-row-lbl">Works offline</div><div class="set-row-val">✅ Always</div></div>
-        <div class="set-row set-row-block">
-          <div class="set-row-lbl">Android (Chrome)</div>
-          <div class="set-install-steps">
-            <div class="set-step"><span class="set-step-n">1</span>Tap the ⋮ menu in Chrome</div>
-            <div class="set-step"><span class="set-step-n">2</span>Tap "Add to Home screen"</div>
-            <div class="set-step"><span class="set-step-n">3</span>Tap "Install" — done!</div>
-          </div>
+  </div>
+  <div class="set-sec">
+    <div class="set-sec-lbl">Install as app</div>
+    <div class="set-card">
+      <div class="set-row"><div class="set-row-lbl">Works offline</div><div class="set-row-val">✅ Always</div></div>
+      <div class="set-row set-row-block">
+        <div class="set-row-lbl">Android (Chrome)</div>
+        <div class="set-install-steps">
+          <div class="set-step"><span class="set-step-n">1</span>Tap ⋮ menu in Chrome</div>
+          <div class="set-step"><span class="set-step-n">2</span>Tap "Add to Home screen"</div>
+          <div class="set-step"><span class="set-step-n">3</span>Tap "Install" — done!</div>
         </div>
-        <div class="set-row set-row-block">
-          <div class="set-row-lbl">iPhone (Safari)</div>
-          <div class="set-install-steps">
-            <div class="set-step"><span class="set-step-n">1</span>Open in Safari</div>
-            <div class="set-step"><span class="set-step-n">2</span>Tap the Share button ⬆</div>
-            <div class="set-step"><span class="set-step-n">3</span>Tap "Add to Home Screen"</div>
-          </div>
+      </div>
+      <div class="set-row set-row-block">
+        <div class="set-row-lbl">iPhone (Safari)</div>
+        <div class="set-install-steps">
+          <div class="set-step"><span class="set-step-n">1</span>Open in Safari</div>
+          <div class="set-step"><span class="set-step-n">2</span>Tap the Share button ⬆</div>
+          <div class="set-step"><span class="set-step-n">3</span>Tap "Add to Home Screen"</div>
         </div>
-        <div class="set-row set-row-block">
-          <div class="set-row-lbl">Share with someone</div>
-          <div class="set-install-steps">
-            <div class="set-step"><span class="set-step-n">1</span>Zip this folder</div>
-            <div class="set-step"><span class="set-step-n">2</span>Send the zip via WhatsApp</div>
-            <div class="set-step"><span class="set-step-n">3</span>They unzip → open index.html</div>
-          </div>
+      </div>
+      <div class="set-row set-row-block">
+        <div class="set-row-lbl">Share with someone</div>
+        <div class="set-install-steps">
+          <div class="set-step"><span class="set-step-n">1</span>Zip the credit-card folder</div>
+          <div class="set-step"><span class="set-step-n">2</span>Send zip via WhatsApp</div>
+          <div class="set-step"><span class="set-step-n">3</span>They unzip → open index.html</div>
         </div>
       </div>
     </div>
-    <div class="set-sec" style="margin-top:4px">
-      <button class="btn-danger" id="clearBtn">🗑&nbsp; Clear All Data</button>
-    </div>
   </div>
+  <div class="set-sec" style="margin-top:4px">
+    <button class="btn-danger" id="clearBtn">🗑&nbsp; Clear All Data</button>
+  </div>
+</div>
 
-  <!-- ══ BOTTOM NAV ══ -->
-  <nav id="bnav">
-    <div class="ni on" data-p="home"><div class="ni-ico">🏠</div><div class="ni-lbl">Home</div></div>
-    <div class="ni" data-p="log"><div class="ni-ico">💬</div><div class="ni-lbl">Log</div></div>
-    <div class="ni" data-p="cards"><div class="ni-ico">💳</div><div class="ni-lbl">Cards</div></div>
-    <div class="ni" data-p="settings"><div class="ni-ico">⚙️</div><div class="ni-lbl">Settings</div></div>
-  </nav>
+<!-- ══ BOTTOM NAV ══ -->
+<nav id="bnav">
+  <div class="ni on" data-p="home">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span class="ni-lbl">Home</span>
+  </div>
+  <div class="ni" data-p="log">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span class="ni-lbl">Log</span>
+  </div>
+  <div class="ni" data-p="cards">
+    <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+    <span class="ni-lbl">Cards</span>
+  </div>
+  <div class="ni" data-p="settings">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    <span class="ni-lbl">Settings</span>
+  </div>
+</nav>
 
 </div><!-- /app -->
 
-<!-- ══ ADD CARD MODAL ══ -->
+<!-- FAB -->
+<button class="fab" id="fabBtn">+</button>
+
+<!-- ADD CARD MODAL -->
 <div class="overlay" id="modal">
   <div class="sheet">
     <div class="sheet-handle"></div>
@@ -391,7 +405,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   </div>
 </div>
 
-<!-- ══ HINT POPUP ══ -->
+<!-- HINT POPUP -->
 <div class="hint-pop" id="hintPop">
   <div class="hint-ttl">💡 Examples</div>
   <div class="hint-row">spent 250 food ADCB</div>
@@ -400,17 +414,17 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <div class="hint-row">payment 500 HDFC</div>
 </div>
 
-<!-- ══ TOAST ══ -->
+<!-- TOAST -->
 <div id="toast"></div>
 
 <script>
 // ─── DATA ───────────────────────────────────────────────────────────────────
-const COLORS = ['#00e5a0','#7c6aff','#ff6b6b','#ffd166','#06c8d4','#ef476f','#3a86ff','#fd9e02'];
+const COLORS = ['#6c6eff','#ff4757','#ffd166','#06c8d4','#ef476f','#3a86ff','#fd9e02','#00e5a0'];
 let cards = [], txns = [];
 
 function load() {
   try { cards = JSON.parse(localStorage.getItem('cardmate_cards') || '[]'); } catch(e) { cards = []; }
-  try { txns  = JSON.parse(localStorage.getItem('cardmate_txns')  || '[]'); } catch(e) { txns = []; }
+  try { txns  = JSON.parse(localStorage.getItem('cardmate_txns')  || '[]'); } catch(e) { txns  = []; }
 }
 function saveC() {
   try { localStorage.setItem('cardmate_cards', JSON.stringify(cards)); }
@@ -420,34 +434,32 @@ function saveT() {
   try { localStorage.setItem('cardmate_txns', JSON.stringify(txns)); }
   catch(e) { toast('Storage full — clear space and try again', 'err'); }
 }
-const uid   = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 
 // ─── UTILS ──────────────────────────────────────────────────────────────────
 function daysUntilDue(day) {
-  const n = new Date();
-  const today = n.getDate(), y = n.getFullYear(), m = n.getMonth();
-  // Midnight-anchored so DST shifts don't skew the subtraction
+  const n = new Date(), today = n.getDate(), y = n.getFullYear(), m = n.getMonth();
   const todayMs = new Date(y, m, today).getTime();
   const dueMs   = day >= today
     ? new Date(y, m, day).getTime()
-    : new Date(y, m + 1, day).getTime(); // JS auto-rolls Dec→Jan, Feb 31→Mar, etc.
+    : new Date(y, m + 1, day).getTime();
   return Math.round((dueMs - todayMs) / 86400000);
 }
 
-function dueBadge(days) {
-  if (days === 0) return `<span class="due-badge db-r db-flash">Due Today!</span>`;
-  if (days <= 3)  return `<span class="due-badge db-r">${days} day${days !== 1 ? 's' : ''} left</span>`;
-  if (days <= 7)  return `<span class="due-badge db-o">${days} days left</span>`;
-  return `<span class="due-badge db-g">${days}d to due</span>`;
+function dueTxt(days) {
+  if (days === 0) return { txt: 'Due Today!', cls: 'today' };
+  if (days <= 3)  return { txt: days + ' day' + (days > 1 ? 's' : '') + ' left', cls: 'urgent' };
+  if (days <= 7)  return { txt: days + ' days left', cls: 'warn' };
+  return { txt: days + 'd to due', cls: '' };
 }
 
 function utilColor(p) {
-  return p >= 90 ? 'var(--red)' : p >= 70 ? 'var(--ora)' : 'var(--ac)';
+  return p >= 80 ? 'var(--red)' : p >= 50 ? 'var(--ora)' : 'var(--purple)';
 }
 
 function fmt(n) {
   if (n >= 1000000) return (n/1000000).toFixed(1) + 'M';
-  if (n >= 1000) return (n/1000).toFixed(1) + 'K';
+  if (n >= 1000)    return (n/1000).toFixed(1) + 'K';
   return n.toLocaleString(undefined, {maximumFractionDigits:0});
 }
 function fmtF(n) { return n.toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2}); }
@@ -456,7 +468,6 @@ function ordinal(n) {
   if (n >= 11 && n <= 13) return n + 'th';
   return n + (['st','nd','rd'][n % 10 - 1] || 'th');
 }
-
 function timeAgo(ts) {
   const d = Date.now() - ts, m = Math.floor(d/60000);
   if (m < 1) return 'just now';
@@ -468,145 +479,132 @@ function timeAgo(ts) {
   return new Date(ts).toLocaleDateString('en-GB', {day:'numeric', month:'short'});
 }
 
-function colorOf(id) {
-  const i = cards.findIndex(c => c.id === id);
-  return COLORS[Math.max(i,0) % COLORS.length];
-}
-
 function cat(desc) {
   const d = (desc||'').toLowerCase();
-  if (/food|rest|cafe|coffee|eat|lunch|dinner|breakfast|burger|pizza|shawarma|sushi|kfc|mcdonalds/.test(d)) return '🍔';
+  if (/food|rest|cafe|coffee|eat|lunch|dinner|breakfast|burger|pizza|shawarma|sushi|kfc/.test(d)) return '🍔';
   if (/petrol|fuel|gas|filling|adnoc|emarat|enoc/.test(d)) return '⛽';
-  if (/grocery|groceries|supermarket|mall|lulu|carrefour|spinneys|hyper/.test(d)) return '🛒';
-  if (/pharma|medical|hospital|doctor|clinic|medicine|health|medic/.test(d)) return '💊';
-  if (/travel|hotel|flight|taxi|uber|careem|transport|bus|metro|airport/.test(d)) return '✈️';
-  if (/netflix|cinema|movie|entertain|gaming|spotify|youtube|sub/.test(d)) return '🎬';
-  if (/electric|water|utility|bill|internet|phone|du |etisalat|telecom/.test(d)) return '💡';
-  if (/shop|clothes|shoe|amazon|noon|fashion|zara|h&m/.test(d)) return '🛍️';
+  if (/grocery|groceries|supermarket|mall|lulu|carrefour|spinneys/.test(d)) return '🛒';
+  if (/pharma|medical|hospital|doctor|clinic|medicine|health/.test(d)) return '💊';
+  if (/travel|hotel|flight|taxi|uber|careem|transport|metro|airport/.test(d)) return '✈️';
+  if (/netflix|cinema|movie|entertain|gaming|spotify|youtube/.test(d)) return '🎬';
+  if (/electric|water|utility|bill|internet|phone|du |etisalat/.test(d)) return '💡';
+  if (/shop|clothes|shoe|amazon|noon|fashion/.test(d)) return '🛍️';
   if (/salon|spa|beauty|hair/.test(d)) return '💅';
   return '💳';
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 // ─── TOAST ──────────────────────────────────────────────────────────────────
 let _tt;
 function toast(msg, type='') {
   const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.className = 'on ' + type;
+  el.textContent = msg; el.className = 'on ' + type;
   clearTimeout(_tt);
   _tt = setTimeout(() => el.className = '', 2800);
 }
 
+// ─── CARD SVG ICON ──────────────────────────────────────────────────────────
+const CARD_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`;
+
+// ─── INTELLIGENCE INSIGHT ───────────────────────────────────────────────────
+function renderInsight() {
+  const wrap = document.getElementById('insight-wrap');
+  if (!cards.length) { wrap.innerHTML = ''; return; }
+  const worst = cards.reduce((m, c) => {
+    const p = c.limit > 0 ? c.balance / c.limit : 0;
+    return p > (m.limit > 0 ? m.balance / m.limit : 0) ? c : m;
+  });
+  const pct = worst.limit > 0 ? Math.round(worst.balance / worst.limit * 100) : 0;
+  if (pct < 50) { wrap.innerHTML = ''; return; }
+
+  let msg;
+  if (pct >= 100) msg = `Your <strong>${esc(worst.name)}</strong> card is at <strong>100% utilization</strong>. Prioritizing this payment will optimize your credit score significantly.`;
+  else if (pct >= 80) msg = `Your <strong>${esc(worst.name)}</strong> card is at <strong>${pct}% utilization</strong>. Paying this down would meaningfully improve your credit score.`;
+  else msg = `Your <strong>${esc(worst.name)}</strong> card is at <strong>${pct}% utilization</strong>. Keep it below 30% for optimal credit health.`;
+
+  wrap.innerHTML = `<div class="insight">
+    <div class="insight-ico">⏱</div>
+    <div>
+      <div class="insight-ttl">Intelligence Insight</div>
+      <div class="insight-txt">${msg}</div>
+    </div>
+  </div>`;
+}
+
 // ─── RENDER HOME ────────────────────────────────────────────────────────────
 function renderHome() {
-  const sum = document.getElementById('summary');
-  const list = document.getElementById('home-list');
+  const sumEl = document.getElementById('sum-card');
+  const list  = document.getElementById('home-list');
   document.getElementById('home-cnt').textContent = cards.length;
 
-  const insight = document.getElementById('insight');
-
   if (!cards.length) {
-    sum.innerHTML = `<div style="padding:18px"><div class="sum-lbl"><span class="sum-dot"></span>Total Outstanding</div><div class="sum-big" style="font-size:1.6rem;color:var(--tx3)">No cards yet</div></div>`;
-    list.innerHTML = `<div class="empty"><div class="empty-ico">💳</div><div class="empty-ttl">No cards yet</div><div class="empty-txt">Hit + to add your first card.</div></div>`;
-    insight.classList.remove('on');
-    insight.innerHTML = '';
+    sumEl.innerHTML = `<div class="sum-card"><div class="sum-dot-row"><span class="sum-dot"></span><span class="sum-dot-lbl">Total Outstanding</span></div><div class="sum-amount"><span class="sum-num" style="font-size:1.8rem;color:var(--tx3)">No cards yet</span></div></div>`;
+    list.innerHTML  = `<div class="empty"><div class="empty-ico">💳</div><div class="empty-ttl">No cards yet</div><div class="empty-txt">Hit + to add your first card.</div></div>`;
+    document.getElementById('insight-wrap').innerHTML = '';
     return;
   }
 
-  // Sort by nearest due date first
-  const sorted = [...cards].sort((a, b) => daysUntilDue(a.dueDay) - daysUntilDue(b.dueDay));
-
+  const sorted   = [...cards].sort((a,b) => daysUntilDue(a.dueDay) - daysUntilDue(b.dueDay));
   const totBal   = cards.reduce((s,c) => s + c.balance, 0);
-  const totLim   = cards.reduce((s,c) => s + c.limit, 0);
   const totAvail = cards.reduce((s,c) => s + Math.max(0, c.limit - c.balance), 0);
   const nearCard = sorted[0];
   const minDue   = daysUntilDue(nearCard.dueDay);
   const cur      = cards[0].currency;
-  const dueClass = minDue <= 3 ? 'c-red' : minDue <= 7 ? 'c-ora' : 'c-green';
-  const dueLabel = minDue === 0 ? 'Due Today!' : `${minDue}d — ${esc(nearCard.name)}`;
-  const overallPct = totLim > 0 ? Math.round(totBal / totLim * 100) : 0;
+  const dueClass = minDue <= 3 ? 'due-red' : minDue <= 7 ? 'due-ora' : '';
+  const dueIcon  = minDue === 0 ? '⚠️' : '⏱';
+  const dueTxtS  = minDue === 0 ? 'Due Today!' : minDue + ' days';
 
-  sum.innerHTML = `
-    <div class="sum-main">
-      <div class="sum-lbl"><span class="sum-dot"></span>Total Outstanding</div>
-      <div class="sum-big"><span class="cur">${cur}</span>${fmtF(totBal)}</div>
-    </div>
-    <div class="sum-divider"></div>
-    <div class="sum-row">
-      <div class="sum-stat">
-        <div class="sum-stat-lbl">Available</div>
-        <div class="sum-stat-val c-green"><span style="font-size:.7rem;margin-right:2px">${cur}</span>${fmt(totAvail)}</div>
-      </div>
-      <div class="sum-stat">
-        <div class="sum-stat-lbl">Nearest Due</div>
-        <div class="sum-stat-val ${dueClass}">${dueLabel}</div>
+  sumEl.innerHTML = `
+    <div class="sum-card">
+      <div class="sum-dot-row"><span class="sum-dot"></span><span class="sum-dot-lbl">Total Outstanding</span></div>
+      <div class="sum-amount"><span class="sum-cur">${cur}</span><span class="sum-num">${fmtF(totBal)}</span></div>
+      <div class="sum-divider"></div>
+      <div class="sum-stats">
+        <div class="sum-stat">
+          <div class="sum-stat-lbl">Available Credit</div>
+          <div class="sum-stat-val">${cur} ${fmt(totAvail)}</div>
+        </div>
+        <div class="sum-stat">
+          <div class="sum-stat-lbl">Nearest Due</div>
+          <div class="sum-stat-val ${dueClass}">${dueIcon} ${dueTxtS}</div>
+        </div>
       </div>
     </div>`;
 
-  list.innerHTML = sorted.map((c) => {
+  list.innerHTML = sorted.map(c => {
     const pct   = c.limit > 0 ? Math.min(100, Math.round(c.balance / c.limit * 100)) : 0;
     const avail = Math.max(0, c.limit - c.balance);
     const days  = daysUntilDue(c.dueDay);
-    const col   = COLORS[cards.indexOf(c) % COLORS.length];
-    const initials = c.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    return `<div class="chip">
-      <div class="chip-body">
-        <div class="chip-top">
-          <div class="chip-top-left">
-            <div class="chip-ico" style="color:${col};border-color:${col}22">${initials}</div>
-            <div><div class="chip-name">${esc(c.name)}</div><div class="chip-bank">${esc(c.bank)}</div></div>
+    const { txt, cls } = dueTxt(days);
+    const uc    = utilColor(pct);
+    return `<div class="ac">
+      <div class="ac-row1">
+        <div class="ac-left">
+          <div class="ac-icon">${CARD_SVG}</div>
+          <div>
+            <div class="ac-name">${esc(c.name)}</div>
+            <div class="ac-bank">${esc(c.bank)}</div>
           </div>
-          ${dueBadge(days)}
         </div>
-        <div class="chip-amts">
-          <div class="amt-blk"><div class="amt-lbl">Spent</div><div class="amt-val"><span class="amt-cur">${c.currency}</span>${fmt(c.balance)}</div></div>
-          <div class="amt-blk c"><div class="amt-lbl">Limit</div><div class="amt-val" style="color:var(--tx2)"><span class="amt-cur">${c.currency}</span>${fmt(c.limit)}</div></div>
-          <div class="amt-blk r"><div class="amt-lbl">Available</div><div class="amt-val amt-avail"><span class="amt-cur">${c.currency}</span>${fmt(avail)}</div></div>
-        </div>
-        <div class="ubar-wrap">
-          <div class="ubar-top"><span>Utilization</span><span>${pct}%</span></div>
-          <div class="ubar-bg"><div class="ubar-fill" style="width:${pct}%;background:${utilColor(pct)}"></div></div>
-        </div>
+        <div class="ac-due ${cls}">${txt}</div>
+      </div>
+      <div class="ac-amounts">
+        <div class="ac-amt"><div class="al">Spent</div><div class="av">${c.currency} ${fmt(c.balance)}</div></div>
+        <div class="ac-amt" style="align-items:center"><div class="al">Limit</div><div class="av dim">${c.currency} ${fmt(c.limit)}</div></div>
+        <div class="ac-amt r"><div class="al">Available</div><div class="av blue">${c.currency} ${fmt(avail)}</div></div>
+      </div>
+      <div class="ac-util">
+        <span class="ac-util-lbl">Utilization</span>
+        <div class="ac-util-track"><div class="ac-util-fill" style="width:${pct}%;background:${uc}"></div></div>
+        <span class="ac-util-pct" style="color:${uc}">${pct}%</span>
       </div>
     </div>`;
   }).join('');
 
-  // ── Intelligence Insight panel ──
-  const rows = [];
-  const highUtil = [...cards].sort((a,b)=>{
-    const pa = a.limit>0?a.balance/a.limit:0, pb = b.limit>0?b.balance/b.limit:0;
-    return pb-pa;
-  })[0];
-  const highPct = highUtil.limit > 0 ? Math.round(highUtil.balance/highUtil.limit*100) : 0;
-  if (highPct >= 80) {
-    rows.push({ dot:'alert', text:`<strong>${esc(highUtil.name)}</strong> is at <strong>${highPct}% utilization</strong> — consider a payment to protect your credit score.` });
-  } else if (highPct >= 60) {
-    rows.push({ dot:'warn', text:`<strong>${esc(highUtil.name)}</strong> is at <strong>${highPct}% utilization</strong>. Keeping it below 60% is ideal.` });
-  } else {
-    rows.push({ dot:'', text:`Overall utilization is <strong>${overallPct}%</strong> — looking healthy.` });
-  }
-  if (minDue === 0) {
-    rows.push({ dot:'alert', text:`<strong>${esc(nearCard.name)}</strong> payment is <strong>due today</strong>! Balance: ${nearCard.currency} ${fmtF(nearCard.balance)}.` });
-  } else if (minDue <= 3) {
-    rows.push({ dot:'warn', text:`<strong>${esc(nearCard.name)}</strong> due in <strong>${minDue} day${minDue!==1?'s':''}</strong>. Balance: ${nearCard.currency} ${fmtF(nearCard.balance)}.` });
-  } else {
-    rows.push({ dot:'', text:`Next due: <strong>${esc(nearCard.name)}</strong> in ${minDue} days (${ordinal(nearCard.dueDay)} of month).` });
-  }
-  const totalSpend30 = txns
-    .filter(t => t.type==='spent' && Date.now()-t.ts < 30*86400000)
-    .reduce((s,t)=>s+t.amount, 0);
-  if (totalSpend30 > 0) {
-    rows.push({ dot:'', text:`You've spent <strong>${cur} ${fmt(totalSpend30)}</strong> across all cards in the last 30 days.` });
-  }
-
-  insight.classList.add('on');
-  insight.innerHTML = `
-    <div class="insight-hdr">
-      <div class="insight-ico">💡</div>
-      <div class="insight-ttl">Intelligence Insight</div>
-    </div>
-    ${rows.map(r=>`<div class="insight-row"><div class="insight-dot ${r.dot}"></div><div class="insight-text">${r.text}</div></div>`).join('')}
-  `;
+  renderInsight();
 }
 
 // ─── RENDER LOG ─────────────────────────────────────────────────────────────
@@ -623,7 +621,7 @@ function renderLog() {
   const sorted = [...txns].sort((a,b) => b.ts - a.ts);
   let lastDate = '', html = '';
   for (const t of sorted) {
-    const card = cards.find(c => c.id === t.cardId);
+    const card  = cards.find(c => c.id === t.cardId);
     const cName = card ? card.name : 'Deleted';
     const dStr  = new Date(t.ts).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
     if (dStr !== lastDate) { html += `<div class="date-lbl">${dStr}</div>`; lastDate = dStr; }
@@ -654,6 +652,8 @@ function renderCards() {
     const pct   = c.limit > 0 ? Math.min(100, Math.round(c.balance / c.limit * 100)) : 0;
     const avail = Math.max(0, c.limit - c.balance);
     const days  = daysUntilDue(c.dueDay);
+    const { txt, cls } = dueTxt(days);
+    const uc    = utilColor(pct);
     const col   = COLORS[i % COLORS.length];
     const cTxns = txns.filter(t => t.cardId === c.id).length;
     return `<div class="cdet">
@@ -665,15 +665,19 @@ function renderCards() {
         </div>
         <div class="stat-grid">
           <div class="stat-box"><div class="stat-box-lbl">Balance</div><div class="stat-box-val">${c.currency} ${fmt(c.balance)}</div></div>
-          <div class="stat-box"><div class="stat-box-lbl">Available</div><div class="stat-box-val" style="color:var(--ac)">${fmt(avail)}</div></div>
-          <div class="stat-box"><div class="stat-box-lbl">Used</div><div class="stat-box-val" style="color:${utilColor(pct)}">${pct}%</div></div>
+          <div class="stat-box"><div class="stat-box-lbl">Available</div><div class="stat-box-val" style="color:var(--blue)">${fmt(avail)}</div></div>
+          <div class="stat-box"><div class="stat-box-lbl">Used</div><div class="stat-box-val" style="color:${uc}">${pct}%</div></div>
           <div class="stat-box"><div class="stat-box-lbl">Limit</div><div class="stat-box-val">${c.currency} ${fmt(c.limit)}</div></div>
           <div class="stat-box"><div class="stat-box-lbl">Due Day</div><div class="stat-box-val">${ordinal(c.dueDay)}</div></div>
           <div class="stat-box"><div class="stat-box-lbl">Txns</div><div class="stat-box-val">${cTxns}</div></div>
         </div>
-        <div class="ubar-wrap">
-          <div class="ubar-top"><span>${dueBadge(days)}</span><span style="color:${utilColor(pct)}">${pct}% of ${c.currency} ${fmt(c.limit)}</span></div>
-          <div class="ubar-bg" style="margin-top:8px"><div class="ubar-fill" style="width:${pct}%;background:${utilColor(pct)}"></div></div>
+        <div class="ac-util" style="margin-top:4px">
+          <span class="ac-util-lbl">Utilization</span>
+          <div class="ac-util-track"><div class="ac-util-fill" style="width:${pct}%;background:${uc}"></div></div>
+          <span class="ac-util-pct" style="color:${uc}">${pct}%</span>
+        </div>
+        <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between">
+          <span class="ac-due ${cls}" style="font-size:.73rem;font-weight:600">${txt}</span>
         </div>
       </div>
     </div>`;
@@ -698,13 +702,15 @@ function goTo(p) {
   document.querySelectorAll('.ni').forEach(el => el.classList.remove('on'));
   document.getElementById('pg-' + p).classList.add('on');
   document.querySelector(`[data-p="${p}"]`).classList.add('on');
+  // FAB: show on home + log, hide elsewhere
+  document.getElementById('fabBtn').style.display = (p === 'home' || p === 'log') ? 'flex' : 'none';
   curPage = p;
   renders[p]();
 }
 
 document.querySelectorAll('.ni').forEach(el => el.addEventListener('click', () => goTo(el.dataset.p)));
 
-// ─── ADD CARD MODAL ─────────────────────────────────────────────────────────
+// ─── MODAL ──────────────────────────────────────────────────────────────────
 function openModal() {
   document.getElementById('modal').classList.add('on');
   setTimeout(() => document.getElementById('f-name').focus(), 350);
@@ -716,6 +722,7 @@ function closeModal() {
 
 document.getElementById('addBtn').addEventListener('click', openModal);
 document.getElementById('addBtn2').addEventListener('click', openModal);
+document.getElementById('fabBtn').addEventListener('click', openModal);
 document.getElementById('modal').addEventListener('click', e => { if (e.target === document.getElementById('modal')) closeModal(); });
 
 document.getElementById('saveCardBtn').addEventListener('click', () => {
@@ -726,20 +733,20 @@ document.getElementById('saveCardBtn').addEventListener('click', () => {
   const due   = parseInt(document.getElementById('f-due').value);
   const cur   = document.getElementById('f-cur').value;
 
-  if (!name)                    return toast('Enter a card nickname', 'err');
-  if (!bank)                    return toast('Enter the bank name', 'err');
-  if (!limit || limit <= 0)     return toast('Enter a valid credit limit', 'err');
+  if (!name)                       return toast('Enter a card nickname', 'err');
+  if (!bank)                       return toast('Enter the bank name', 'err');
+  if (!limit || limit <= 0)        return toast('Enter a valid credit limit', 'err');
   if (!due || due < 1 || due > 31) return toast('Due day must be 1–31', 'err');
 
   cards.push({ id: uid(), name, bank, limit, balance: isNaN(bal) ? 0 : bal, dueDay: due, currency: cur, createdAt: Date.now() });
   saveC();
   closeModal();
-  if (curPage === 'home') renderHome();
+  if (curPage === 'home')  renderHome();
   if (curPage === 'cards') renderCards();
   toast(name + ' added ✓', 'ok');
 });
 
-// ─── DELETE CARD ────────────────────────────────────────────────────────────
+// ─── DELETE ──────────────────────────────────────────────────────────────────
 function delCard(id) {
   const c = cards.find(x => x.id === id);
   if (!c || !confirm(`Delete "${c.name}"?\nThis also removes its ${txns.filter(t=>t.cardId===id).length} transactions.`)) return;
@@ -750,103 +757,60 @@ function delCard(id) {
   toast('Card deleted');
 }
 
-// ─── PARSE LOG MESSAGE ──────────────────────────────────────────────────────
-const SPEND_KW    = /\b(spent?|spend|bought|buy)\b/i;
-const PAYMENT_KW  = /\b(paid?|pay|payment|credited|credit)\b/i;
-// All keywords to strip when building description
-const ALL_KW      = /\b(spent?|spend|bought|buy|paid?|pay|payment|credited|credit)\b/gi;
+// ─── PARSER ─────────────────────────────────────────────────────────────────
+const SPEND_KW   = /\b(spent?|spend|bought|buy)\b/i;
+const PAYMENT_KW = /\b(paid?|pay|payment|credited|credit)\b/i;
+const ALL_KW     = /\b(spent?|spend|bought|buy|paid?|pay|payment|credited|credit)\b/gi;
 
 function parseMsg(raw) {
   if (!raw || !raw.trim()) return { err: 'Type a message first' };
   const msg = raw.trim();
-
-  // 1. Detect type — keyword can appear anywhere in message
   let type = null;
-  if (SPEND_KW.test(msg))   type = 'spent';
+  if (SPEND_KW.test(msg))        type = 'spent';
   else if (PAYMENT_KW.test(msg)) type = 'paid';
   if (!type) return { err: 'Use: spent / bought / paid / payment / credited' };
 
-  // 2. Extract amount — first number (integer or decimal) in message
   const amMatch = msg.match(/\d+(\.\d+)?/);
   if (!amMatch) return { err: 'No amount found in message' };
   const amount = parseFloat(amMatch[0]);
   if (amount <= 0) return { err: 'Amount must be greater than 0' };
 
-  // 3. Build a "clean" version: strip keyword + amount for card/desc matching
-  const clean = msg
-    .replace(ALL_KW, ' ')
-    .replace(amMatch[0], ' ')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-
+  const clean = msg.replace(ALL_KW,' ').replace(amMatch[0],' ').replace(/\s{2,}/g,' ').trim();
   const cleanWords = clean.split(/\s+/).filter(Boolean);
 
-  // 4. Match card: for each card, check if any word in card.name or card.bank
-  //    (min 3 chars, case-insensitive) appears in the clean message words.
-  //    Score by longest matched token to prefer more-specific matches.
-  let matchCard = null;
-  let bestScore = 0;
-
+  let matchCard = null, bestScore = 0;
   for (const c of cards) {
-    // Tokenise card name + bank into individual words
-    const cardTokens = (c.name + ' ' + c.bank)
-      .toLowerCase()
-      .split(/\s+/)
-      .filter(t => t.length >= 3);
-
+    const tokens = (c.name + ' ' + c.bank).toLowerCase().split(/\s+/).filter(t => t.length >= 3);
     let score = 0;
-    for (const token of cardTokens) {
-      if (cleanWords.some(w => w.toLowerCase() === token || token.includes(w.toLowerCase()) || w.toLowerCase().includes(token))) {
-        score += token.length; // longer match = higher confidence
-      }
+    for (const tok of tokens) {
+      if (cleanWords.some(w => w.toLowerCase() === tok || tok.includes(w.toLowerCase()) || w.toLowerCase().includes(tok))) score += tok.length;
     }
     if (score > bestScore) { bestScore = score; matchCard = c; }
   }
 
-  // 5. Auto-assign when only one card exists
   if (!matchCard && cards.length === 1) matchCard = cards[0];
-  if (!matchCard) {
-    if (cards.length === 0) return { err: 'Add a card first' };
-    return { err: 'Mention card name in message' };
-  }
+  if (!matchCard) return { err: cards.length === 0 ? 'Add a card first' : 'Mention card name in message' };
 
-  // 6. Extract description: remove keyword, amount, and matched card-name words
-  const cardTokens = new Set(
-    (matchCard.name + ' ' + matchCard.bank)
-      .toLowerCase()
-      .split(/\s+/)
-      .filter(t => t.length >= 3)
-  );
-
-  const descWords = cleanWords.filter(w => !cardTokens.has(w.toLowerCase()));
+  const cardToks = new Set((matchCard.name + ' ' + matchCard.bank).toLowerCase().split(/\s+/).filter(t => t.length >= 3));
+  const descWords = cleanWords.filter(w => !cardToks.has(w.toLowerCase()));
   const desc = descWords.join(' ') || (type === 'spent' ? 'purchase' : 'payment');
-
   return { type, amount, desc, card: matchCard };
 }
 
 function logTxn(raw) {
   const r = parseMsg(raw);
   if (r.err) return toast(r.err, 'err');
-
   const { type, amount, desc, card } = r;
   txns.push({ id: uid(), cardId: card.id, amount, desc, type, cat: cat(desc), currency: card.currency, ts: Date.now() });
-
-  // 7. Update balance with bounds
-  if (type === 'spent') {
-    card.balance = Math.min(card.limit, card.balance + amount);
-  } else {
-    card.balance = Math.max(0, card.balance - amount);
-  }
-
+  if (type === 'spent') card.balance = Math.min(card.limit, card.balance + amount);
+  else                  card.balance = Math.max(0, card.balance - amount);
   saveC(); saveT();
   renderLog();
-
-  // 9. Toast: "ADCB: -AED 250 logged"
   const sign = type === 'spent' ? '-' : '+';
   toast(`${card.name}: ${sign}${card.currency} ${fmtF(amount)} logged`, 'ok');
 }
 
-// ─── LOG INPUT ──────────────────────────────────────────────────────────────
+// ─── LOG INPUT ───────────────────────────────────────────────────────────────
 const logInp  = document.getElementById('logInp');
 const hintPop = document.getElementById('hintPop');
 
@@ -863,18 +827,14 @@ function doSend() {
   const v = logInp.value.trim();
   if (!v) return;
   logTxn(v);
-  logInp.value = '';
-  logInp.style.height = 'auto';
+  logInp.value = ''; logInp.style.height = 'auto';
   hintPop.classList.remove('on');
 }
 
-document.getElementById('hintBtn').addEventListener('click', e => {
-  e.stopPropagation();
-  hintPop.classList.toggle('on');
-});
+document.getElementById('hintBtn').addEventListener('click', e => { e.stopPropagation(); hintPop.classList.toggle('on'); });
 document.addEventListener('click', () => hintPop.classList.remove('on'));
 
-// ─── SETTINGS ───────────────────────────────────────────────────────────────
+// ─── SETTINGS ────────────────────────────────────────────────────────────────
 document.getElementById('clearBtn').addEventListener('click', () => {
   if (!confirm('Delete ALL cards and transactions?\nThis cannot be undone.')) return;
   cards = []; txns = [];
@@ -883,40 +843,27 @@ document.getElementById('clearBtn').addEventListener('click', () => {
   toast('All data cleared');
 });
 
-// ─── XSS GUARD ──────────────────────────────────────────────────────────────
-function esc(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-// ─── DUE DATE NOTIFICATIONS ─────────────────────────────────────────────────
+// ─── DUE ALERTS ──────────────────────────────────────────────────────────────
 async function checkDueAlerts() {
   if (!cards.length) return;
-  const urgent = cards
-    .map(c => ({ c, days: daysUntilDue(c.dueDay) }))
-    .filter(x => x.days <= 3)
-    .sort((a, b) => a.days - b.days);
+  const urgent = cards.map(c => ({ c, days: daysUntilDue(c.dueDay) })).filter(x => x.days <= 3).sort((a,b) => a.days - b.days);
   if (!urgent.length) return;
-
   if (!('Notification' in window)) return;
-
   let perm = Notification.permission;
   if (perm === 'default') perm = await Notification.requestPermission();
   if (perm !== 'granted') return;
-
-  // Fire one notification per urgent card
   urgent.forEach(({ c, days }) => {
     const title = days === 0 ? `⚠️ ${c.name} — Due Today!` : `⏰ ${c.name} — ${days} day${days !== 1 ? 's' : ''} left`;
-    const body  = `Balance: ${c.currency} ${fmtF(c.balance)} of ${fmtF(c.limit)} limit`;
-    new Notification(title, { body, tag: `cardmate-${c.id}` });
+    new Notification(title, { body: `Balance: ${c.currency} ${fmtF(c.balance)} of ${fmtF(c.limit)}`, tag: `cm-${c.id}` });
   });
 }
 
-// ─── SERVICE WORKER ─────────────────────────────────────────────────────────
+// ─── SERVICE WORKER ──────────────────────────────────────────────────────────
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./service-worker.js').catch(() => {});
 }
 
-// ─── BOOT ───────────────────────────────────────────────────────────────────
+// ─── BOOT ────────────────────────────────────────────────────────────────────
 load();
 renderHome();
 checkDueAlerts();
